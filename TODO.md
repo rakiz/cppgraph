@@ -73,6 +73,40 @@ in `CHANGELOG.md`, releases in `versions.json`.
   sections are — no unearned superiority claims on axes we haven't measured (their
   SWE-bench Verified numbers are real and we have no equivalent yet, see the benchmark
   items above).
+- **Positioning: answer the "provably correct but restricted queries" framing (external feedback,
+  2026-11).** A reviewer compared cppgraph to LLM-reasoning tools ("Clary"): we guarantee the facts
+  but cover a restricted query set; they answer any query without guarantees. The strategic answer
+  is not to compete on coverage but to be the *verifiable fact layer* under LLM reasoning — an
+  agent composing cppgraph primitives only guesses the semantic part, every intermediate fact is
+  proven. Three levers, tracked separately: cross-kind traversal (own item below), first-class
+  agentic composition (already tracked: the hooks item and the per-answer staleness item), and
+  LLM-claim verification (own item below). Also: do NOT grow a fuzzy layer into cppgraph itself
+  (fuzzy search, model-written summaries — the Graft contrast above) — exactness is the only axis
+  we win on, and it is the currency that makes the hybrid mode work.
+- **Cross-kind traversal for `impact`/`path`/`reachable`.** These walk ONE edge kind per call
+  (same limit the `uses`-edges item above found), so "what breaks if I change this struct?" — a
+  query today answered only by an LLM chaining `find_references` + `impact_of`, risking a missed
+  hop at each step — is not traversable as one exact walk. Let traversal accept several edge
+  kinds in a single walk (`calls` + `inherits` + attributed-ref `uses`/`typed-by`), opt-in where
+  the extra kinds are present (needs a #504 graph). This is the single change that makes the
+  hybrid mode real for type/data questions: the reasoning moves to the LLM, the hops stay exact.
+- **LLM-claim verification: extend `fingerprints` beyond the masora contract.** Today
+  `fingerprints` verifies identities verbatim for one integration. Generalize the primitive:
+  given an agent's produced claims ("X calls Y", "the flow goes through Z"), verify each
+  edge-by-edge against the graph — extending "provably correct" from tool answers to
+  LLM-produced statements. That is the direct counter to the "no guarantees" side of the
+  spectrum: verification a posteriori. Open questions: claim input format (structured edge list?
+  natural language?), partial-verify semantics (a claim that only partially matches), and how a
+  stale graph reports on verified-then-edited claims (pairs with the per-answer staleness item).
+- **Fix the stale "what cppgraph does" page (lists 7 verbs; the real surface is ~25).** The page
+  a reviewer read ("who calls, what it calls, references, class hierarchy, impact, path,
+  hotspots, visualization") predates the architecture/stats/fingerprint families — missing at
+  least `reachable`, `api`, `members`, `scc`, `boundary-violations`, `no-incoming-calls`,
+  `global-init-refs`, `stats`, `dep-cost`, `line-span`, `outline`, `explain`, `fingerprints`,
+  `log-id-lookup`. Locate which page/README section carried the old list, sync it, and while
+  there group verbs by question family (call graph / impact / types / architecture / agent infra)
+  — that grouping is what lets a reader see the "restricted set" is a moving frontier, which feeds
+  the positioning item above and the LLM-discoverability item above.
 - **Hook-based triggering: `SubagentStart`, `PreToolUse`, `SessionStart`.** The only
   steering channel today is the MCP `instructions` string (`mcp_server.py:_server_instructions`),
   delivered once at `initialize` — so it is weakly attended and, critically, **not inherited

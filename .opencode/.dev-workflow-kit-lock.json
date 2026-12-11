@@ -1,37 +1,18 @@
 {
   "version": 1,
   "files": {
-    "agent/deep.md": {
-      "body_sha256": "ed9b2b43d5a74d5bcaa64b877c5e4b764bf16cd3eebf322601916ed59da7d0e1",
-      "model": "github-copilot/claude-opus-5.5",
-      "variant": ""
-    },
-    "agent/design-review.md": {
-      "body_sha256": "73ce4135d3176b3c7e0689d9653fac49f4d2383a0949436da3a92c3b5dce990b",
-      "model": "fireworks-ai/accounts/fireworks/models/minimax-m3p1-flash",
-      "variant": "medium"
-    },
-    "agent/explore.md": {
-      "body_sha256": "14dbffa5ce95198a209a0cac9db71d4b615ceb306bcaf70488c7f950a6906acd",
-      "model": "ai-gateway-misc/fw-deepseek-v4.1-flash",
-      "variant": ""
-    },
-    "agent/impl.md": {
-      "body_sha256": "85e828aec3b07ffd59be02bed29075d5b19246b7ec816301d0b1779c9b154103",
-      "model": "ai-gateway-misc/fw-glm-5.3-flash",
-      "variant": "high"
-    },
-    "agent/review.md": {
-      "body_sha256": "578fe320d132b85e997a39dcb491714ee06fa7f7d9107f9f778015e75bea69a8",
-      "model": "github-copilot/claude-haiku-5.5",
-      "variant": "default"
-    },
     "skill/dev-workflow/SKILL.md": {
-      "body_sha256": "034430f82105b2ede60a4bde1d39440fa992591b5eb154d5ae6845fab414f5cb"
+      "body_sha256": "95e3b6f43a3c50244a8e116e052f4ff92eb8429d7e6a41dd45e963f0bf21ec08"
     },
     "CONVENTIONS.md": {
-      "body_sha256": "abd99e267f4fbb1590c20f0341bdf5c881f944ca966a4d96d9d946dc827b47d7"
+      "body_sha256": "d4e47fea19305d82ce06fe4e44fb0790d8c7ec597de095fa903d8d8ecaf64099"
+    },
+    "hook/pre-commit": {
+      "body_sha256": "f8354e90314c40706136cc5ec32f1cad408aab2d1a2b2f3a0e07ea36eaf0d285"
+    },
+    "command/apprentice.md": {
+      "body_sha256": "1af7b2462c2783f1bcf11fd44582b9d01631a3277b9fbe90eabee873c91e943b"
     }
   },
-  "kit_version": "0.6.0"
+  "kit_version": "0.10.0"
 }

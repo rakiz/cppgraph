@@ -12,6 +12,7 @@ uv.lock
 .DS_Store
 .serena/
 .claude/
+.opencode/dev-workflow-kit-backup/
 
 # large artifacts — inputs and outputs, never versioned
 # input: the target project's compilation database (can be hundreds of MB)
